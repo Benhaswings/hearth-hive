@@ -104,7 +104,7 @@ export default function FindSpecialist() {
     }
 
     if (stepNum === 2) {
-      if (formData.disabilities.length === 0) newErrors.disabilities = 'Select at least one area of need';
+      if (!formData.disabilities || formData.disabilities.length === 0) newErrors.disabilities = 'Select at least one area of need';
     }
 
     if (stepNum === 3) {

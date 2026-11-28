@@ -8,7 +8,7 @@ import { MapView } from '@/components/MapView';
 import {
   Search, MapPin, Filter, Users, DollarSign, Clock, BookOpen,
   CheckCircle, PlusCircle, Star, Heart, ExternalLink, Mail, Phone, Calendar,
-  HeartHandshake, Sparkles, Accessibility, Brain
+  HeartHandshake, Sparkles, Accessibility, Brain, BarChart2
 } from 'lucide-react';
 
 export default function Home() {
@@ -60,6 +60,13 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <a
+              href="/admin"
+              className="hidden sm:inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm"
+            >
+              <BarChart2 className="w-4 h-4" />
+              Admin
+            </a>
             <a
               href="/find-specialist"
               className="hidden sm:inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm"

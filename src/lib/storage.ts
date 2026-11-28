@@ -88,15 +88,15 @@ export async function saveProgramSubmission(
   return record;
 }
 
-export function getSubmissions(): Promise<ProgramSubmission[]> {
+export async function getSubmissions(): Promise<ProgramSubmission[]> {
   if (supabase) {
-    return supabase
+    const { data } = await supabase
       .from('program_submissions')
       .select('data, status, created_at')
-      .order('created_at', { ascending: false })
-      .then(({ data }) => (data ?? []) as ProgramSubmission[]);
+      .order('created_at', { ascending: false });
+    return (data ?? []) as unknown as ProgramSubmission[];
   }
-  return Promise.resolve(readLS<ProgramSubmission>(LS_KEYS.submissions));
+  return readLS<ProgramSubmission>(LS_KEYS.submissions);
 }
 
 /* ------------------------------------------------------------------ */

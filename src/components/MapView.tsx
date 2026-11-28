@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { MapPin, X, Navigation } from 'lucide-react';
 import { Program } from '@/types/program';
@@ -123,7 +123,7 @@ export function MapView({ programs, selectedProgram, onSelectProgram }: MapViewP
     // Update selected pulse when selectedProgram changes
     const updateSelected = () => {
       if (!map.current || !mapLoaded) return;
-      const filter = selectedProgram
+      const filter: maplibregl.FilterSpecification = selectedProgram
         ? ['==', 'id', selectedProgram.id]
         : ['==', 'id', ''];
       map.current.setFilter('program-selected', filter);
@@ -139,7 +139,7 @@ export function MapView({ programs, selectedProgram, onSelectProgram }: MapViewP
   // Re-run when selectedProgram changes
   useEffect(() => {
     if (map.current && mapLoaded) {
-      const filter = selectedProgram
+      const filter: maplibregl.FilterSpecification = selectedProgram
         ? ['==', 'id', selectedProgram.id]
         : ['==', 'id', ''];
       map.current.setFilter('program-selected', filter);
